@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Visual editing of the headless channel: see nl.michaelmetternich.brxm.visualediting.ChannelManagerMetadataDecorator -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+  <bean class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+    <property name="targetObject" ref="pageModelAggregationValve"/>
+    <property name="targetMethod" value="addMetadataDecorator"/>
+    <property name="arguments">
+      <bean class="nl.michaelmetternich.brxm.visualediting.ChannelManagerMetadataDecorator"/>
+    </property>
+  </bean>
+
+</beans>
