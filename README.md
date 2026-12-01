@@ -33,7 +33,7 @@ The decorator only fills in the metadata. For visual editing you also need:
 1. **A preview URL on the channel:** the property `org.hippoecm.hst.configuration.channel.PreviewURLChannelInfo_url` on `hst:channelinfo`, pointing at your frontend (e.g. `http://localhost:3000`). The Experience manager reads the channel's **preview configuration** (`<configuration>-preview`) once it exists, so set it there too. A preview configuration that doesn't exist yet is copied from the live one when the channel is first opened.
 2. **A frontend that renders the markers:** load the page model with the preview token the CMS passes in the URL (`?token=...&server-id=...`, the SDK does this), render the root component's meta comments around the page and `page.getButton(TYPE_MANAGE_CONTENT_BUTTON, { content: document })` next to each document, and run the SDK in the browser so it can do the handshake. Call `page.sync()` after rendering.
 
-A working example, a server-rendered frontend that reuses the templates of a static build, is described in [Visual editing for a site that has no server](https://michaelmetternich.com/articles/).
+A working example, a server-rendered frontend that reuses the templates of a static build, is described in [Visual editing for a site that has no server](https://michaelmetternich.com/articles/visual-editing-without-a-server/).
 
 ## Limitations
 
