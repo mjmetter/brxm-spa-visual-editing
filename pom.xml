@@ -6,7 +6,7 @@
 
   <groupId>nl.michaelmetternich</groupId>
   <artifactId>brxm-spa-visual-editing</artifactId>
-  <version>0.1.0</version>
+  <version>1.0.0</version>
   <packaging>jar</packaging>
 
   <name>Visual editing for headless Bloomreach Experience Manager (community edition)</name>
