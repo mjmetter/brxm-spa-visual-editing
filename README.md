@@ -2,7 +2,7 @@
 
 A small Page Model API extension that makes the Experience manager's visual editing work for a headless (SPA) channel in Bloomreach Experience Manager community edition: edit buttons on the page, editing in the side panel, preview refresh after saving.
 
-Unofficial and not affiliated with Bloomreach. Tested with brXM **16.1.0 community edition** and `@bloomreach/spa-sdk` **28.2**.
+Unofficial and not affiliated with Bloomreach. Tested with brXM **16.1.0 and 16.1.1 community edition** and `@bloomreach/spa-sdk` **28.2**.
 
 ## Why it's needed
 

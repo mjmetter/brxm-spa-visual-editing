@@ -6,6 +6,13 @@ the SPA depends on, or to the install steps, needs a new major version.
 
 ## [Unreleased]
 
+### Changed
+
+- Verified with brXM 16.1.1 community edition (no changes needed). CI now also builds and tests
+  against 16.1.1; the build itself still compiles against 16.1.0, the oldest supported version.
+- Dependabot no longer proposes brXM updates: a new brXM version is tested by hand and then
+  added to CI.
+
 ## [1.0.0] - 2026-12-10
 
 First release. Tested with brXM 16.1.0 community edition and `@bloomreach/spa-sdk` 28.2.
