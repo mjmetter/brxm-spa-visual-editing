@@ -25,8 +25,9 @@ updates:
     ignore:
       - dependency-name: "org.onehippo.cms7*"
         update-types: ["version-update:semver-major"]
+      # brXM 16 runs on Tomcat 10.1 (Servlet 6.0); 6.1 would allow calls that fail at runtime.
       - dependency-name: "jakarta.servlet:jakarta.servlet-api"
-        update-types: ["version-update:semver-major"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "org.slf4j:*"
         update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
