@@ -41,6 +41,10 @@ A working example, a server-rendered frontend that reuses the templates of a sta
 - Menus are not decorated (`decorateCommonMenuMetadata` is empty).
 - Other brXM versions: untested. Newer versions may already provide this.
 
+## Contributing and security
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Please report security problems privately, as described in [SECURITY.md](SECURITY.md), not in a public issue. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE).

@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The job only reads the code; the token needs no write access.
+permissions:
+  contents: read
+
+jobs:
+  # No tests yet: this proves the code compiles against the brXM version in pom.xml,
+  # resolved from Bloomreach's Maven repository. The branch ruleset requires this job's name.
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Build (mvn verify)
+        run: mvn -B verify
