@@ -20,13 +20,14 @@ updates:
     groups:
       maven:
         patterns: ["*"]
-    # Both are "provided" by brXM and must match what it ships. A new brXM major is a
-    # manual check against the Experience manager (and may already do what this does),
-    # not a merge.
+    # brXM ships these at runtime, so they must match it. A new brXM major is a manual
+    # check against the Experience manager (and may already do what this does), not a merge.
     ignore:
-      - dependency-name: "org.onehippo.cms7.hst:hst-api"
+      - dependency-name: "org.onehippo.cms7*"
         update-types: ["version-update:semver-major"]
       - dependency-name: "jakarta.servlet:jakarta.servlet-api"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "org.slf4j:*"
         update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
 

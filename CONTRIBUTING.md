@@ -33,7 +33,7 @@ which `pom.xml` already lists.
 # Fork the repository on GitHub, then:
 git clone https://github.com/<your-username>/brxm-spa-visual-editing.git
 cd brxm-spa-visual-editing
-mvn -B verify       # the same as CI
+mvn -B verify       # build and unit tests, the same as CI
 ```
 
 ## Development loop
@@ -45,10 +45,17 @@ git commit
 git push origin short-description-of-change   # then open a pull request
 ```
 
+## Tests
+
+The unit tests in `src/test/java` run the decorator against mocked brXM objects (JUnit and
+Mockito); no brXM instance is needed. They cover the rule that matters most: nothing is added
+outside Experience manager preview requests. `SpringRegistrationTest` checks the Spring override
+that registers the decorator.
+
 ## Testing by hand
 
-CI only proves the code compiles against brXM 16.1.0. Before opening a pull request that
-changes behaviour, check it in a real project:
+The unit tests can't show that the Experience manager accepts the metadata. Before opening a
+pull request that changes behaviour, check it in a real project:
 
 1. Create a brXM 16.1.0 community edition project from the archetype, with a headless (SPA)
    channel, and add the decorator as described under "Install" in the [README](README.md),
@@ -66,8 +73,10 @@ Say in the pull request which brXM and SPA SDK versions you tested with.
 
 - CI must be green. `main` is protected: every change goes through a pull request with
   passing CI.
+- Add or change unit tests for any change in behaviour, including a test that a live
+  (non-preview) request is left alone.
 - Keep changes focused: one concern per pull request.
-- No new dependencies beyond what brXM provides, without discussion.
+- No new runtime dependencies beyond what brXM provides, without discussion.
 - The README stays in line with the code, including "Limitations".
 - Add a line under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md) for anything a user
   would notice.
