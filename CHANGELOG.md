@@ -20,8 +20,9 @@ First release. Tested with brXM 16.1.0 community edition and `@bloomreach/spa-sd
 
 ### Project
 
-- Contribution guide, code of conduct, security policy, CI build against brXM 16.1.0, and
-  Dependabot.
+- Unit tests for the decorator (preview vs live requests, comment copying, manage-content
+  links) and for the Spring registration, run in CI against brXM 16.1.0.
+- Contribution guide, code of conduct, security policy and Dependabot.
 
 [Unreleased]: https://github.com/mjmetter/brxm-spa-visual-editing/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/mjmetter/brxm-spa-visual-editing/releases/tag/v1.0.0

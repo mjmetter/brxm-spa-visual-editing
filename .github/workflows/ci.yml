@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  # No tests yet: this proves the code compiles against the brXM version in pom.xml,
-  # resolved from Bloomreach's Maven repository. The branch ruleset requires this job's name.
+  # Compiles against the brXM version in pom.xml, resolved from Bloomreach's Maven repository,
+  # and runs the unit tests. The branch ruleset requires this job's name.
   check:
     runs-on: ubuntu-latest
     steps:
@@ -24,5 +24,5 @@ jobs:
           java-version: "17"
           cache: maven
 
-      - name: Build (mvn verify)
+      - name: Build and test (mvn verify)
         run: mvn -B verify
