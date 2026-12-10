@@ -26,3 +26,25 @@ jobs:
 
       - name: Build and test (mvn verify)
         run: mvn -B verify
+
+  # pom.xml compiles against the oldest supported brXM version. This job proves the newer
+  # versions the README lists as tested. Kept out of `check` so its name, which the branch
+  # ruleset requires, stays the same.
+  brxm-versions:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        brxm-version: ["16.1.1"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Build and test against brXM ${{ matrix.brxm-version }}
+        run: mvn -B verify -Dbrxm.version=${{ matrix.brxm-version }}

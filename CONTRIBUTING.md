@@ -57,7 +57,7 @@ that registers the decorator.
 The unit tests can't show that the Experience manager accepts the metadata. Before opening a
 pull request that changes behaviour, check it in a real project:
 
-1. Create a brXM 16.1.0 community edition project from the archetype, with a headless (SPA)
+1. Create a brXM 16.1.x community edition project from the archetype, with a headless (SPA)
    channel, and add the decorator as described under "Install" in the [README](README.md),
    including the preview URL on the channel.
 2. Run a frontend that uses `@bloomreach/spa-sdk` 28.x and renders the meta comments and
